@@ -1,0 +1,19 @@
+# Python virtual environment & caches
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+.vercel
+
+# Environment & OS files
+.env
+.env*.local
+.DS_Store
+Thumbs.db

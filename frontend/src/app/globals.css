@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  /* Sanity & Retool-inspired nocturnal warm charcoal + bone + crimson & steel-blue accents */
+  --canvas: #111111;
+  --surface-card: #191919;
+  --surface-raised: #242424;
+  --border-structural: #484848;
+  --ink: #eee9de;
+  --ink-muted: #a9a9a9;
+  --hairline: rgb(238 233 222 / 0.1);
+  --hairline-strong: rgb(72 72 72 / 0.85);
+  --accent-crimson: #f23636;
+  --accent-blue: #457ba1;
+  --accent-blue-text: #7cb0d6;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgb(238 233 222 / 0.08);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+svg text {
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ui-control {
+  touch-action: manipulation;
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.ui-control:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-control {
+    transition-duration: 0ms;
+  }
+  .ui-control:active {
+    transform: none;
+  }
+}
+
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 93%, transparent 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #484848;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #457ba1;
+}
